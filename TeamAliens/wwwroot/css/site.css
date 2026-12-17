@@ -1,0 +1,95 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+/* Derin Uzay Arkaplaný */
+body {
+    /* Simsiyah deðil, merkezden dýþa doðru koyulaþan derin bir lacivert */
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    color: white; /* Yazýlar varsayýlan beyaz olsun */
+    min-height: 100vh;
+}
+
+/* =========================================
+   ANA SAYFA (UZAY ÜSSÜ) TASARIMI
+   ========================================= */
+
+/* 1. Üst Galeri Resimleri (Hero Images) */
+.hero-space-img {
+    width: 100%;
+    height: 40vh; /* Resim yüksekliði */
+    object-fit: cover; /* Resmi bozmadan kýrp */
+    filter: brightness(0.6); /* Yazýlar okunsun diye biraz karart */
+    border-bottom: 2px solid #ffc107; /* Altýna sarý bir sýnýr çizgisi */
+}
+
+/* 2. Nefes Alan Buton Animasyonu (Pulse) */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+        transform: scale(1);
+    }
+
+    70% {
+        box-shadow: 0 0 0 20px rgba(255, 193, 7, 0);
+        transform: scale(1.05);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+        transform: scale(1);
+    }
+}
+
+.btn-space-mission {
+    font-size: 1.5rem;
+    padding: 15px 50px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse-glow 2s infinite; /* Sonsuza kadar döngü */
+    transition: all 0.3s;
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+}
+
+    .btn-space-mission:hover {
+        background-color: #fff !important; /* Üzerine gelince bembeyaz olsun */
+        color: #000 !important;
+        transform: scale(1.1); /* Biraz daha büyüsün */
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+    }
+
+/* 3. Takým Kartlarý (Glassmorphism - Buzlu Cam) */
+.team-card {
+    background: rgba(0, 0, 0, 0.6); /* Yarý saydam siyah */
+    border: 1px solid #0dcaf0; /* Neon mavi kenarlýk */
+    color: white;
+    min-height: 200px; /* Kart boyu */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px); /* Arkayý buzlu cam yap */
+    box-shadow: 0 0 15px rgba(13, 202, 240, 0.3); /* Hafif mavi parlama */
+}

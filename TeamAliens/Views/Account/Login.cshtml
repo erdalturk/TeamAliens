@@ -1,0 +1,90 @@
+﻿@model TeamAliens.ViewModels.LoginVM
+
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card bg-dark text-white border-secondary shadow-lg p-4" style="background: rgba(10, 10, 10, 0.85); backdrop-filter: blur(10px); border-radius: 15px;">
+
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-lock fa-3x text-primary mb-3"></i>
+                    <h2 class="fw-bold">COMMAND CENTER</h2>
+                    <p class="text-white-50 small">Identify yourself to access the station</p>
+                </div>
+
+                <hr class="border-secondary opacity-25 mb-4" />
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger bg-danger text-white border-0 py-2 small mb-4">
+                        <i class="fas fa-exclamation-triangle me-2"></i> @ViewBag.Error
+                    </div>
+                }
+
+                <form method="post" asp-action="Login">
+                    <div class="form-group mb-3">
+                        <label asp-for="Username" class="form-label small fw-bold text-info">Alien Nick</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary">
+                                <i class="fas fa-id-badge"></i>
+                            </span>
+                            <input asp-for="Username" class="form-control bg-transparent text-white border-secondary shadow-none" placeholder="Enter username..." />
+                        </div>
+                        <span asp-validation-for="Username" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Password" class="form-label small fw-bold text-info">Alien Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-secondary text-secondary">
+                                <i class="fas fa-key"></i>
+                            </span>
+                            <input asp-for="Password" type="password" class="form-control bg-transparent text-white border-secondary shadow-none" placeholder="Enter password..." />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold py-2 shadow-sm btn-login">
+                            <i class="fas fa-sign-in-alt me-2"></i>SIGN IN
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="text-white-50 small mb-1">New to the Space Force?</p>
+                    <a asp-controller="Account" asp-action="Register" class="text-warning fw-bold text-decoration-none hover-link">
+                        <i class="fas fa-user-plus me-1"></i> JOIN THE FLEET
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Input odaklandığında kenarların parlaması */
+    .form-control:focus {
+        border-color: #0d6efd !important;
+        box-shadow: 0 0 10px rgba(13, 110, 253, 0.3) !important;
+    }
+
+    .btn-login {
+        transition: all 0.3s ease;
+        letter-spacing: 1px;
+    }
+
+        .btn-login:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(13, 110, 253, 0.5) !important;
+        }
+
+    .hover-link:hover {
+        color: #fff !important;
+        text-shadow: 0 0 10px rgba(255, 193, 7, 0.8);
+        transition: all 0.3s ease;
+    }
+</style>

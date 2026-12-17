@@ -1,0 +1,189 @@
+﻿@model List<TeamAliens.Models.Astronaut>
+
+@{
+    ViewData["Title"] = "Crew Selection";
+
+    int targetTeamId = ViewBag.TargetTeamId;
+    string targetTeamName = ViewBag.TargetTeamName ?? "Unknown Squad"; // Null check
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-warning fw-bold"> Crew Selection Center 🧐 </h1>
+
+        <h3 class="text-white mt-2">
+            Target Unit: <span class="text-info">@targetTeamName</span>
+        </h3>
+
+        <p class="text-white-50 lead italic mt-3">
+            "We Are Not Victims. We Are Fighters. We Will Fight Till The End!"
+        </p>
+        <hr class="border-warning opacity-50 w-50 mx-auto">
+
+        <a asp-controller="Team" asp-action="TeamDetails" asp-route-id="@targetTeamId" class="btn btn-outline-light btn-sm mt-2">
+            <i class="fas fa-arrow-left me-2"></i>Return to Command Panel
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div id="success-alert" class="alert alert-success bg-dark text-success border-success text-center shadow-sm mb-4">
+            @TempData["Success"]
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger bg-dark text-danger border-danger text-center shadow-sm mb-4">
+            @TempData["Error"]
+        </div>
+    }
+
+    <div class="card bg-dark border-secondary mb-5 shadow">
+        <div class="card-header border-secondary text-white-50 small text-uppercase">
+            <i class="fas fa-search me-2"></i>Advanced Crew Search
+        </div>
+        <div class="card-body">
+            <form asp-action="ChooseAstronaut" method="get" class="row g-3 align-items-end">
+
+                <input type="hidden" name="teamId" value="@targetTeamId" />
+
+                <div class="col-md-3">
+                    <label class="form-label text-warning small fw-bold">Name / Surname</label>
+                    <input type="text" name="searchName" class="form-control bg-dark text-white border-secondary"
+                           placeholder="Search..." value="@ViewBag.SearchName">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label text-warning small fw-bold">Profession</label>
+                    <select name="filterProfession" class="form-select bg-dark text-white border-secondary">
+                        <option value="All">All Professions</option>
+                        <option value="Pilot" selected="@(ViewBag.FilterProfession == "Pilot")">Pilot</option>
+                        <option value="Engineer" selected="@(ViewBag.FilterProfession == "Engineer")">Engineer</option>
+                        <option value="Chemist" selected="@(ViewBag.FilterProfession == "Chemist")">Chemist</option>
+                        <option value="Biologist" selected="@(ViewBag.FilterProfession == "Biologist")">Biologist</option>
+                        <option value="Commander" selected="@(ViewBag.FilterProfession == "Commander")">Commander</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <label class="form-label text-warning small fw-bold">Min Score</label>
+                    <input type="number" name="minScore" class="form-control bg-dark text-white border-secondary"
+                           placeholder="0" value="@ViewBag.MinScore">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label text-warning small fw-bold">Max Score</label>
+                    <input type="number" name="maxScore" class="form-control bg-dark text-white border-secondary"
+                           placeholder="100" value="@ViewBag.MaxScore">
+                </div>
+
+                <div class="col-md-2 d-flex gap-2">
+                    <button type="submit" class="btn btn-warning flex-grow-1 fw-bold text-dark">
+                        <i class="fas fa-filter"></i>
+                    </button>
+                    <a href="@Url.Action("ChooseAstronaut", new { teamId = targetTeamId })" class="btn btn-outline-secondary">
+                        <i class="fas fa-times"></i>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="row">
+        @foreach (var astronaut in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100 shadow-lg hover-shadow transition">
+                    <div class="card-header border-warning text-center">
+                        <h4 class="text-warning mb-0">@astronaut.Name @astronaut.Surname</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Profession:</span>
+                            <span class="badge bg-info text-dark">
+                                @(astronaut.Profession != null ? astronaut.Profession.Name : "Unknown")
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Ability Score:</span>
+                            <span class="fw-bold text-warning">
+                                @if (astronaut.AbilityScore == 0)
+                                {
+                                    <span class="badge bg-danger p-1" style="font-size: 0.7rem;">The ability test score is expected.</span>
+                                }
+                                else
+                                {
+                                    @astronaut.AbilityScore
+                                }
+                            </span>
+                        </div>
+
+                        <div class="progress bg-secondary" style="height: 10px; border-radius: 5px;">
+                            <div class="progress-bar bg-warning progress-bar-striped progress-bar-animated"
+                                 role="progressbar"
+                                 style="width: @(astronaut.AbilityScore)%;"
+                                 aria-valuenow="@astronaut.AbilityScore"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100">
+                            </div>
+                        </div>
+
+                        <p class="card-text small text-white-50 mt-3">
+                            <i class="fas fa-info-circle me-1"></i> Ready for mission.
+                        </p>
+                    </div>
+
+                    <div class="card-footer border-0 bg-transparent pb-4">
+                        <form asp-action="AddToTeam" method="post">
+                            <input type="hidden" name="astronautId" value="@astronaut.Id" />
+
+                            <input type="hidden" name="teamId" value="@targetTeamId" />
+
+                            <button type="submit" class="btn btn-warning w-100 fw-bold shadow">
+                                ADD TO @targetTeamName.ToUpper()
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center p-5 border border-dashed border-secondary rounded">
+            <h3 class="text-muted">No available astronauts found.</h3>
+            <p class="text-white-50">Try changing your search criteria or check back later.</p>
+            <a asp-action="ChooseAstronaut" asp-route-teamId="@targetTeamId" class="btn btn-outline-warning mt-3">Clear Filters</a>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #0b0d17;
+        color: white;
+    }
+
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(255, 193, 7, 0.2) !important;
+        border-color: #ffc107 !important;
+    }
+
+    .transition {
+        transition: all 0.3s ease-in-out;
+    }
+</style>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            if ($('#success-alert').length > 0) {
+                setTimeout(function () {
+                    $('#success-alert').fadeOut('slow');
+                }, 3000);
+            }
+        });
+    </script>
+}

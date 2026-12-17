@@ -1,0 +1,73 @@
+﻿@model TeamAliens.ViewModels.AstronautVM
+
+@{
+    ViewData["Title"] = "Complete Astronaut Profile";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4> Astronaut Create Module 👨‍🚀 </h4>
+                    <p class="mb-0">Please complete your personal information.</p>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <strong>✪ ✪ ✪ Are you captain? ✪ ✪ ✪</strong>
+                            <span class="d-block small">If you have a unique Captain's Promotion Code, there's no need to create an astronaut profile..</span>
+                        </div>
+                        <a asp-controller="Account" asp-action="VerifyCaptain" class="btn btn-dark btn-sm">
+                            Enter the code & Get promoted <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger">@ViewBag.Error</div>
+                    }
+
+                    <form asp-action="Create" method="post">
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label"></label>
+                            <input asp-for="Name" class="form-control" placeholder="Enter your name..." />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Surname" class="form-label"></label>
+                            <input asp-for="Surname" class="form-control" placeholder="Enter your surname..." />
+                            <span asp-validation-for="Surname" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProfessionId" class="form-label"></label>
+
+                            <select asp-for="ProfessionId"
+                                    asp-items="Model.ProfessionList"
+                                    class="form-select">
+                                <option value="">-- Choose your profession --</option>
+                            </select>
+
+                            <span asp-validation-for="ProfessionId" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Complete Profile        ✅</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        //bırakılan boş alanları erkenden bildirmek için. Buna "Client-Side Validation" deniyor.
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

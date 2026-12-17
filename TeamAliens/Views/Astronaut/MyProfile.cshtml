@@ -1,0 +1,82 @@
+﻿@model TeamAliens.ViewModels.AstronautProfileVM
+
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card bg-dark text-white border-info shadow-lg position-relative">
+
+                <div class="position-absolute top-0 end-0 m-3">
+                    <a asp-controller="Astronaut" asp-action="Edit" class="btn btn-outline-info btn-sm shadow-sm" title="Edit Identity">
+                        <i class="fas fa-id-card-alt me-1"></i> Edit Identity
+                    </a>
+                </div>
+
+                <div class="card-header border-info bg-transparent text-center py-4">
+                    <i class="fas fa-user-astronaut fa-4x text-info mb-3"></i>
+                    <h2 class="fw-bold mb-0">@Model.FullName</h2>
+                    <p class="text-info fs-5 mt-1">@Model.Profession</p>
+                    @if (Model.AbilityScore >= 80)
+                    {
+                        <span class="badge bg-warning text-dark shadow">Elite Class</span>
+                    }
+                    else if (Model.AbilityScore >= 50)
+                    {
+                        <span class="badge bg-info text-dark shadow">Officer Class</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary text-white-50">Rookie Class</span>
+                    }
+                </div>
+
+                <div class="card-body p-5">
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between">
+                            <h5 class="text-white-50">Ability Score</h5>
+                            <span class="fw-bold text-warning">@Model.AbilityScore / 100</span>
+                        </div>
+                        <div class="progress" style="height: 25px;">
+                            <div class="progress-bar bg-warning progress-bar-striped progress-bar-animated"
+                                 role="progressbar"
+                                 style="width: @Model.AbilityScore%"
+                                 aria-valuenow="@Model.AbilityScore" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="border-secondary my-4" />
+
+                    <div class="row text-center">
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 border border-secondary rounded bg-secondary bg-opacity-10 h-100">
+                                <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                                <h6 class="text-white-50">Current Squad</h6>
+                                <h4 class="fw-bold text-white">@Model.TeamName</h4>
+                                <small class="text-muted">Captain: @Model.CaptainName</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <div class="p-3 border border-secondary rounded bg-secondary bg-opacity-10 h-100">
+                                <i class="fas fa-rocket fa-2x text-danger mb-2"></i>
+                                <h6 class="text-white-50">Active Mission</h6>
+                                <h4 class="fw-bold text-white">@Model.CurrentMission</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer border-info bg-transparent text-center py-3">
+                    <a asp-controller="SpaceAcademy" asp-action="AbilityTest" class="btn btn-outline-info m-1">
+                        <i class="fas fa-graduation-cap me-2"></i>Retake Ability Test
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

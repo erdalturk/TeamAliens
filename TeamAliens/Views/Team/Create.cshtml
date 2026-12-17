@@ -1,0 +1,55 @@
+﻿@model TeamAliens.ViewModels.TeamCreateVM
+
+@{
+    ViewData["Title"] = "Create Team";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            @* Uzay temasına uygun koyu ve neon vurgulu bir kart yapısı *@
+            <div class="card shadow-lg border-warning bg-dark text-white" style="border-radius: 20px; border-width: 2px;">
+                <div class="card-header border-warning text-center py-4">
+                    <h2 class="text-warning fw-bold"> 🤜 Create New Team 🤛 </h2>
+                    <p class="text-muted mb-0">Captain, start writing your team’s destiny!</p>
+                </div>
+
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        @* Genel hata mesajları için *@
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold text-warning">Team Name</label>
+                            <input asp-for="Name" class="form-control bg-secondary text-white border-0 shadow-sm"
+                                   placeholder="Etc: Guardians of Orion" />
+                            <span asp-validation-for="Name" class="text-danger small font-italic"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Motto" class="form-label fw-bold text-warning">Team Motto</label>
+                            <textarea asp-for="Motto" class="form-control bg-secondary text-white border-0 shadow-sm"
+                                      rows="3" placeholder="Örn: Evrenin sınırlarında, daima ileri!"></textarea>
+                            <span asp-validation-for="Motto" class="text-danger small font-italic"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold text-dark shadow">
+                                Save Team
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-sm mt-2">
+                                Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

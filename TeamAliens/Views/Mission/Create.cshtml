@@ -1,0 +1,62 @@
+﻿@model TeamAliens.ViewModels.MissionCreateVM
+
+@{
+    ViewData["Title"] = "Create New Mission";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-dark text-white border-warning shadow-lg">
+                <div class="card-header border-warning text-center py-3">
+                    <h2 class="text-warning mb-0"><i class="fas fa-rocket me-2"></i>PLAN MISSION</h2>
+                    <small class="text-white-50">Define the next objective for your fleet</small>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold text-info"></label>
+                            <input asp-for="Name" class="form-control bg-dark text-white border-secondary focus-ring-warning" placeholder="e.g. Operation Deep Space" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Difficulty" class="form-label fw-bold text-info"></label>
+                            <select asp-for="Difficulty" class="form-select bg-dark text-white border-secondary">
+                                <option value="" disabled selected>Choose Difficulty...</option>
+                                <option value="Easy">Easy</option>
+                                <option value="Medium">Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                            <span asp-validation-for="Difficulty" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MissionDate" class="form-label fw-bold text-info"></label>
+                            <input asp-for="MissionDate" type="date" class="form-control bg-dark text-white border-secondary"/>
+                            <span asp-validation-for="MissionDate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning fw-bold text-dark btn-lg shadow">
+                                <i class="fas fa-broadcast-tower me-2"></i> Publish Mission
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Return to Mission Board
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .focus-ring-warning:focus {
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+    }
+</style>

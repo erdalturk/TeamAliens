@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Captain Promotion Center";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card bg-dark text-white border-warning shadow-lg" style="border-radius: 20px; border-width: 2px;">
+
+                <div class="card-header bg-warning text-dark text-center py-4">
+                    <i class="fas fa-medal fa-3x mb-2"></i>
+                    <h3 class="fw-bold mb-0">CAPTAIN PROMOTION CENTER</h3>
+                </div>
+
+                <div class="card-body text-center p-5">
+
+                    <h4 class="text-warning mb-3">Ready to Take the Command?</h4>
+                    <p class="lead text-white-50">Enter your unique promotion code to upgrade your rank from Astronaut to Captain.</p>
+
+                    <div class="py-3">
+                        <i class="fas fa-chevron-down text-muted animate-bounce"></i>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-outline-danger border border-danger text-danger bg-transparent fw-bold">
+                            <i class="fas fa-fingerprint me-2"></i> @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="VerifyCaptain" method="post" class="mt-2">
+                        <div class="form-group mb-4">
+                            <label class="form-label small text-uppercase tracking-wider text-muted">Promotion Authorization Code</label>
+                            <input type="password"
+                                   name="promotionCode"
+                                   class="form-control form-control-lg text-center bg-transparent text-white border-warning shadow-none"
+                                   placeholder="--- --- ---"
+                                   style="letter-spacing: 5px; font-weight: bold;"
+                                   required />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning btn-lg fw-bold py-3 text-dark transition-all">
+                                <i class="fas fa-star me-2"></i>CONFIRM PROMOTION
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card-footer bg-transparent border-top border-secondary text-muted text-center py-3">
+                    <small><i class="fas fa-user-check me-1"></i> Space Academy Rank Verification System</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Input odaklandığında altın sarısı parlama */
+    .form-control:focus {
+        border-color: #ffc107 !important;
+        box-shadow: 0 0 20px rgba(255, 193, 7, 0.2) !important;
+    }
+
+    .animate-bounce {
+        animation: bounce 2s infinite;
+    }
+
+    @@keyframes bounce {
+        0%, 20%, 50%, 80%, 100% {
+            transform: translateY(0);
+        }
+
+        40% {
+            transform: translateY(-10px);
+        }
+
+        60% {
+            transform: translateY(-5px);
+        }
+    }
+
+    .transition-all {
+        transition: all 0.3s ease;
+    }
+
+    .btn-warning:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+    }
+</style>

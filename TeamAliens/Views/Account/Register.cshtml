@@ -1,0 +1,67 @@
+﻿@model TeamAliens.ViewModels.RegisterVM
+
+@{
+    ViewData["Title"] = "Hey Alien, what about joining us?";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg bg-dark text-white border-secondary" style="border-radius: 12px;">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0"> New Alien Registration 👽 </h3>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger text-center py-2 small">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form asp-action="Register" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Alien Nick</label>
+                            <input asp-for="Username" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Choose your username..." />
+                            <span asp-validation-for="Username" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Alien Password</label>
+                            <input asp-for="Password" type="password" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Don't share your password with anyone..." />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Password Again</label>
+                            <input asp-for="ConfirmPassword" type="password" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Confirm your password..." />
+                            <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary fw-bold">Sign Up</button>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="card-footer text-center border-secondary py-3">
+                    <small class="text-light">
+                        Do you already have an account?
+                        <a asp-action="Login" class="text-warning fw-bold text-decoration-none ms-1">Sign In</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Inputlar odaklandığında daha net görünmesi için */
+    .form-control:focus {
+        background-color: #1a1a1a !important;
+        border-color: #0d6efd !important;
+        color: white !important;
+    }
+</style>

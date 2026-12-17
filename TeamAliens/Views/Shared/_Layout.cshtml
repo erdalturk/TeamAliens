@@ -1,0 +1,133 @@
+﻿@using System.Text.Json
+@using TeamAliens.ViewModels
+@{
+    // Session bilgisini sayfa yüklenirken en başta alıyoruz
+    var sessionInfo = Context.Session.GetString("UserSessionInfo");
+    SessionVM user = null;
+
+    if (!string.IsNullOrEmpty(sessionInfo))
+    {
+        user = JsonSerializer.Deserialize<SessionVM>(sessionInfo);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TeamAliens</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TeamAliens.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="fas fa-rocket me-2 text-primary"></i>TeamAliens
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+
+                        @if (user != null)
+                        {
+                            if (user.Role == "Captain")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-controller="Team" asp-action="MyFleet">
+                                        My Fleet
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-controller="Mission" asp-action="Index">
+                                        Mission Board
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-controller="Mission" asp-action="Create">
+                                        <i class="fas fa-plus small me-1"></i>New Mission
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-controller="SpaceAcademy" asp-action="RankTest">
+                                        Academy
+                                    </a>
+                                </li>
+                            }
+
+                            else if (user.Role == "Astronaut")
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-bold" asp-controller="SpaceAcademy" asp-action="AbilityTest">
+                                        Academy
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link text-primary fw-bold" asp-controller="Account" asp-action="VerifyCaptain">
+                                        <i class="fas fa-crown me-1"></i>Become a Captain
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav align-items-center">
+                        @if (user != null)
+                        {
+                            <li class="nav-item me-3">
+                                @if (user.Role == "Captain")
+                                {
+                                    <a class="text-dark fs-5" asp-controller="Captain" asp-action="Edit" title="Edit Identity">
+                                        <i class="fas fa-id-card-alt"></i>
+                                    </a>
+                                }
+                                else if (user.Role == "Astronaut")
+                                {
+                                    <a class="text-dark fs-5" asp-controller="Astronaut" asp-action="MyProfile" title="My Profile">
+                                        <i class="fas fa-user-astronaut"></i>
+                                    </a>
+                                }
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="text-secondary fs-5" asp-controller="Account" asp-action="Settings" title="Settings">
+                                    <i class="fas fa-cog"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted text-center">
+        <div class="container">
+            &copy; 2025 - TeamAliens - The Galaxy Awaits
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

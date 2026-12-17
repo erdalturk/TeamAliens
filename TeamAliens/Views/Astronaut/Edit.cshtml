@@ -1,0 +1,110 @@
+﻿@model TeamAliens.ViewModels.AstronautEditVM
+
+@{
+    ViewData["Title"] = "Astronaut Personnel Data";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card bg-dark text-white border-info shadow-lg" style="border-radius: 20px; background: rgba(15, 25, 30, 0.95);">
+
+                <div class="card-header bg-info text-dark text-center py-4">
+                    <i class="fas fa-user-astronaut fa-3x mb-2"></i>
+                    <h3 class="fw-bold mb-0 text-uppercase tracking-wider">Personnel Identity Update</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-info border-0 bg-info text-dark py-2 small mb-4 fw-bold text-center">
+                            <i class="fas fa-satellite-dish me-2"></i> @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4">
+                            <label class="text-info small fw-bold mb-2 text-uppercase">Current Ability Score</label>
+                            <div class="progress bg-secondary" style="height: 20px; border-radius: 10px;">
+                                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated"
+                                     role="progressbar"
+                                     style="width: @Model.AbilityScore%;">
+                                    <span class="text-dark fw-bold">@Model.AbilityScore XP</span>
+                                </div>
+                            </div>
+                            <input type="hidden" asp-for="AbilityScore" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label small fw-bold text-info">FIRST NAME</label>
+                                <input asp-for="Name" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="First name..." />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Surname" class="form-label small fw-bold text-info">LAST NAME</label>
+                                <input asp-for="Surname" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Last name..." />
+                                <span asp-validation-for="Surname" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label small fw-bold text-info">PROFESSION</label>
+                            <select name="ProfessionId" class="form-select bg-dark text-white border-info shadow-none">
+                                <option value="">-- Select Your Duty --</option>
+
+                                @foreach (var profession in (List<TeamAliens.Models.Profession>)ViewBag.Professions)
+                                {
+                                    if (profession.Id == Model.ProfessionId)
+                                    {
+                                        <option value="@profession.Id" selected>@profession.Name</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@profession.Id">@profession.Name</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="ProfessionId" class="text-danger small"></span>
+                        </div>
+
+                        <hr class="border-secondary opacity-25 my-4" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-info fw-bold py-2 text-dark">
+                                <i class="fas fa-save me-2"></i> UPDATE PERSONNEL DATA
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm border-0">
+                                <i class="fas fa-chevron-left me-1"></i> Return to Station
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+
+                <div class="card-footer bg-transparent border-top border-secondary text-center py-3">
+                    <small class="text-muted">Space Academy Personnel Management System</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control:focus, .form-select:focus {
+        border-color: #0dcaf0 !important;
+        background-color: #1a1a1a !important;
+        color: #fff !important;
+        box-shadow: 0 0 10px rgba(13, 202, 240, 0.2) !important;
+    }
+
+    .tracking-wider {
+        letter-spacing: 2px;
+    }
+</style>

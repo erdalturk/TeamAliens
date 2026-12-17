@@ -1,0 +1,233 @@
+﻿@model TeamAliens.ViewModels.SpaceAcademyVM.AbilityTestVM
+
+@{
+    ViewData["Title"] = "Ability Test";
+    int currentScore = ViewBag.CurrentScore != null ? (int)ViewBag.CurrentScore : 0;
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-info fw-bold"><i class="fas fa-atom me-2"></i>ABILITY TEST</h1>
+        <p class="lead text-white-50">Prove your skills to join the elite squads.</p>
+
+        <div class="d-inline-block bg-dark border border-info rounded-pill px-4 py-2 mt-3 shadow">
+            <span class="text-white">Current Score:</span>
+            <span class="fw-bold text-warning ms-2 fs-4">@currentScore / 100</span>
+        </div>
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center mb-4 border-success bg-dark text-success shadow">
+            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="SubmitAbilityTest" method="post">
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q1. Uzay boşluğunda ses yayılır mı?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question1" value="0" id="q1a">
+                            <label class="form-check-label" for="q1a">Evet, çok hızlı yayılır.</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question1" value="1" id="q1b"> <label class="form-check-label" for="q1b">Hayır, maddesel ortam yoktur.</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question1" value="0" id="q1c">
+                            <label class="form-check-label" for="q1c">Sadece patlamalar duyulur.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q2. Güneş sistemimizdeki en büyük gezegen hangisidir?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question2" value="1" id="q2a"> <label class="form-check-label" for="q2a">Jüpiter</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question2" value="0" id="q2b">
+                            <label class="form-check-label" for="q2b">Satürn</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question2" value="0" id="q2c">
+                            <label class="form-check-label" for="q2c">Mars</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q3. ISS'in açılımı nedir?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question3" value="0" id="q3a">
+                            <label class="form-check-label" for="q3a">Interstellar Space Ship</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question3" value="1" id="q3b"> <label class="form-check-label" for="q3b">International Space Station</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question3" value="0" id="q3c">
+                            <label class="form-check-label" for="q3c">Internal Solar System</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q4. Bir kara deliğin olay ufkunu geçerseniz ne olur?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question4" value="0" id="q4a">
+                            <label class="form-check-label" for="q4a">Başka bir evrene geçersiniz.</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question4" value="0" id="q4b">
+                            <label class="form-check-label" for="q4b">Zaman durur ve donarsınız.</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question4" value="1" id="q4c"> <label class="form-check-label" for="q4c">Işık bile kaçamaz, geri dönüş yoktur.</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q5. Mars gezegeninin lakabı nedir?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question5" value="1" id="q5a"> <label class="form-check-label" for="q5a">Kızıl Gezegen</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question5" value="0" id="q5b">
+                            <label class="form-check-label" for="q5b">Mavi Gezegen</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question5" value="0" id="q5c">
+                            <label class="form-check-label" for="q5c">Gaz Devi</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q6. Işık hızı yaklaşık ne kadardır?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question6" value="0" id="q6a">
+                            <label class="form-check-label" for="q6a">300.000 km/saat</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question6" value="1" id="q6b"> <label class="form-check-label" for="q6b">300.000 km/saniye</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question6" value="0" id="q6c">
+                            <label class="form-check-label" for="q6c">Ses hızının 2 katı</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q7. Hangi gezegenin halkaları en belirgindir?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question7" value="0" id="q7a">
+                            <label class="form-check-label" for="q7a">Uranüs</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question7" value="1" id="q7b"> <label class="form-check-label" for="q7b">Satürn</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question7" value="0" id="q7c">
+                            <label class="form-check-label" for="q7c">Neptün</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q8. Apollo 11 görevi hangi gök cismine yapılmıştır?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question8" value="1" id="q8a"> <label class="form-check-label" for="q8a">Ay</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question8" value="0" id="q8b">
+                            <label class="form-check-label" for="q8b">Mars</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question8" value="0" id="q8c">
+                            <label class="form-check-label" for="q8c">Venüs</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q9. G kuvveti (G-Force) neyi ifade eder?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question9" value="0" id="q9a">
+                            <label class="form-check-label" for="q9a">Gezegenin manyetik alanını</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question9" value="1" id="q9b"> <label class="form-check-label" for="q9b">Hızlanma sırasında maruz kalınan kuvveti</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question9" value="0" id="q9c">
+                            <label class="form-check-label" for="q9c">Geminin yakıt tüketimini</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card bg-dark text-white border-secondary h-100">
+                    <div class="card-header border-secondary text-info fw-bold">Q10. Astronot kıyafetinin temel amacı nedir?</div>
+                    <div class="card-body">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question10" value="0" id="q10a">
+                            <label class="form-check-label" for="q10a">Rütbe göstermek</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="Question10" value="0" id="q10b">
+                            <label class="form-check-label" for="q10b">Hızlı hareket etmek</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="Question10" value="1" id="q10c"> <label class="form-check-label" for="q10c">Basınç, oksijen ve sıcaklık koruması sağlamak</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-warning btn-lg fw-bold px-5 shadow hover-scale">
+                SUBMIT
+            </button>
+        </div>
+    </form>
+</div>
+
+<style>
+    .hover-scale:hover {
+        transform: scale(1.05);
+        transition: 0.3s;
+    }
+</style>

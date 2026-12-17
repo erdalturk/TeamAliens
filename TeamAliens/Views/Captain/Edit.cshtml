@@ -1,0 +1,87 @@
+﻿@model TeamAliens.ViewModels.CaptainEditVM
+
+@{
+    ViewData["Title"] = "Captain's Identity";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card bg-dark text-white border-primary shadow-lg" style="border-radius: 15px; background: rgba(20, 20, 20, 0.95);">
+
+                <div class="card-header bg-primary text-center py-4">
+                    <i class="fas fa-id-card-alt fa-3x mb-2"></i>
+                    <h3 class="fw-bold mb-0 text-uppercase tracking-wider">Captain's Identity</h3>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success border-0 bg-success text-white py-2 small mb-4">
+                            <i class="fas fa-check-circle me-2"></i> @TempData["Success"]
+                        </div>
+                    }
+
+                    <form asp-action="Edit" method="post">
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="mb-4 text-center">
+                            <label class="text-muted small d-block mb-1">CURRENT RANK</label>
+                            <div class="d-inline-block px-4 py-2 bg-info text-dark fw-bold rounded-pill">
+                                <i class="fas fa-medal me-2"></i> @Model.Rank
+                            </div>
+                            <input type="hidden" asp-for="Rank" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label small fw-bold text-primary">NAME</label>
+                                <input asp-for="Name" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Enter name..." />
+                                <span asp-validation-for="Name" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Surname" class="form-label small fw-bold text-primary">SURNAME</label>
+                                <input asp-for="Surname" class="form-control bg-dark text-white border-secondary shadow-none" placeholder="Enter surname..." />
+                                <span asp-validation-for="Surname" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <hr class="border-secondary opacity-25 my-4" />
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary fw-bold py-2 shadow-sm">
+                                <i class="fas fa-sync-alt me-2"></i> UPDATE IDENTITY
+                            </button>
+                            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm border-0">
+                                <i class="fas fa-times me-1"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+
+                <div class="card-footer bg-transparent border-top border-secondary text-center py-3">
+                    <small class="text-muted fst-italic">Authorized by Team Aliens Command Center</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Form elemanları odaklandığında mavi parlama efekti */
+    .form-control:focus {
+        border-color: #0d6efd !important;
+        background-color: #1a1a1a !important;
+        color: #fff !important;
+        box-shadow: 0 0 10px rgba(13, 110, 253, 0.2) !important;
+    }
+
+    .tracking-wider {
+        letter-spacing: 2px;
+    }
+</style>
